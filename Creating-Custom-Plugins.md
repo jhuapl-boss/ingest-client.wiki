@@ -4,6 +4,19 @@ The Ingest Client uses "plugins" to support the many different ways users can st
 
 To learn more about plugins that are provided by default with the ingest client, view the [Plugins](https://github.com/jhuapl-boss/ingest-client/wiki/Plugins) wiki page.
 
+## Ingest Types
+
+There are currently two types of ingests: tile based and volumetric.
+
+Tile based ingests use these processors:
+- Path
+- Tile
+
+Volumetric ingests use these processors:
+- Path
+- Chunk
+
+
 ## Path Processor
 
 The Path Processor is responsible for processing tile indices and returning an absolute path to the file that contains the data to be uploaded for a given upload task.  This path is then provided to the Tile Processor.  If your data is organized in a way that does not directly need to point to a file, you can simply return an empty string.
@@ -24,17 +37,27 @@ The `TileProcessor.process()` method is where the file path and tile indices are
 - Open an HDF5 file containing an image volume, re-encode tile as a PNG file in memory, and return handle to in-memory PNG file
 - Query on-prem database for data and return handle to in-memory PNG file
 
+## Chunk Processor
+
+The Chunk Processor supports volumetric ingests.  It accepts a file path and chunk indices and returns a Numpy array with the 3D chunk of the data specified by the chunk indices.
+
+The abstract parent class [ChunkProcessor](https://github.com/jhuapl-boss/ingest-client/blob/master/ingest/plugins/chunk.py) contains two methods that must be implemented by any chunk processor plugin.  The `ChunkProcessor.setup()` method provides an opportunity to perform any one time configuration or setup of the plugin.  It is passed any custom parameters specified in the ingest job configuration file and is called once on the loading of the plugin, before any uploading tasks are processed. 
+
+The `ChunkProcessor.process()` method is where the file path and chunk indices are converted to a Numpy array.  This is where customization in file format and/or storage can be handled.
+
+
 
 ## Creating a Custom Plugin
 
 Developing a custom plugin is simple: 
 
-- Write your own PathProcessor and TileProcessor classes to handle your unique data organization and file format requirements
-	- Be sure to inherit from the abstract [PathProcessor](https://github.com/jhuapl-boss/ingest-client/blob/master/ingest/plugins/path.py) and [TileProcessor](https://github.com/jhuapl-boss/ingest-client/blob/master/ingest/plugins/tile.py) classes
+- Write your own PathProcessor, TileProcessor and ChunkProcessor classes to handle your unique data organization and file format requirements
+	- Be sure to inherit from the abstract [PathProcessor](https://github.com/jhuapl-boss/ingest-client/blob/master/ingest/plugins/path.py), [TileProcessor](https://github.com/jhuapl-boss/ingest-client/blob/master/ingest/plugins/tile.py), and [ChunkProcessor](https://github.com/jhuapl-boss/ingest-client/blob/master/ingest/plugins/chunk.py) classes as appropriate for your ingest type
 	- You must implement both the `setup()` and `process()` methods in each, even if in your implementation they are not all needed  
 - Add your plugins to your ingest job configuration file
 	- Set `client``path_processor``class` to the absolute import statement for your custom PathProcessor class
-	- Set `client``tile_processor``class` to the absolute import statement for your custom TileProcessor class
+	- Set `client``tile_processor``class` to the absolute import statement for your custom TileProcessor class for a tile based ingest
+	- Set `client``chunk_processor``class` to the absolute import statement for your custom ChunkProcessor class for a volumetric ingest
 - Make sure your plugin classes are on your Python path
 	- The ingest client will automatically import and load your custom classes, but to do this they must be on the Python path
 	- On Linux or OSX systems:
@@ -50,7 +73,7 @@ Developing a custom plugin is simple:
 While we are still waiting for development of the ingest client and service to stabilize, in the future you will be able to contribute plugins through pull requests. More details on this process will be provided once pull requests will be accepted.
 
 
-##Utilities
+## Utilities
 - Coming soon
 
 
