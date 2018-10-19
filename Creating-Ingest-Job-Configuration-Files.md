@@ -14,12 +14,12 @@ These ingests upload 3D "chunks" of data.  This ingest type requires boss-v0.2-s
 
 ## Configuration File Schema
 
-We use [JSON Schema v4](http://json-schema.org/) to specify and validate configuration file structure and content. Supported schema files are located at [ingest/schema](https://github.com/jhuapl-boss/ingest-client/tree/master/ingest/schema). Both the ingest client and ingest service will use the schema specified in the configuration file to perform validation. 
+We use [JSON Schema v4](http://json-schema.org/) to specify and validate configuration file structure and content. Supported schema files are located at [ingest/schema](https://github.com/jhuapl-boss/ingest-client/tree/master/ingestclient/schema). Both the ingest client and ingest service will use the schema specified in the configuration file to perform validation. 
 
   
 ## Boss Configuration File Details
 
-The configuration file is simply a JSON document with 4 objects; schema, client, database, and ingest_job. An example configuration file can be seen below based on the boss-v0.1-schema.json schema file.  This example is a tile based ingest using TIFFs.  Additional examples that can be used as a starting point are located in [ingest/configs](https://github.com/jhuapl-boss/ingest-client/tree/master/ingest/configs)
+The configuration file is simply a JSON document with 4 objects; schema, client, database, and ingest_job. An example configuration file can be seen below based on the boss-v0.1-schema.json schema file.  This example is a tile based ingest using TIFFs.  Additional examples that can be used as a starting point are located in [ingest/configs](https://github.com/jhuapl-boss/ingest-client/tree/master/ingestclient/configs)
 
 ```json
 {
@@ -148,4 +148,4 @@ The `ingest_job` section is used to specify the resolution, extent, and tile siz
 
 ## Plugin Custom Parameters
 
-"Plugins" are used to handle the myriad of file formats and data organization paradigms users of the Boss may have. A plugin is essentially just two custom classes that implement the abstract [PathProcessor](https://github.com/jhuapl-boss/ingest-client/blob/master/ingest/plugins/path.py) and either [TileProcessor](https://github.com/jhuapl-boss/ingest-client/blob/master/ingest/plugins/tile.py) or [ChunkProcessor](https://github.com/jhuapl-boss/ingest-client/blob/master/ingest/plugins/chunk.py) classes.  You will notice a `parameters` argument to both `PathProcessor.setup()`, `TileProcessor.setup()`, and `ChunkProcessor.setup()`.  This argument will be set by the ingest client to the dictionaries stored in the `params` item in the `path_processor`, `tile_processor`, `chunk_processor` sections of the configuration file.  Refer to the [Creating Custom Plugins](https://github.com/jhuapl-boss/ingest-client/wiki/Creating-Custom-Plugins) page for more details on how to create plugins for your data.
+"Plugins" are used to handle the myriad of file formats and data organization paradigms users of the Boss may have. A plugin is essentially just two custom classes that implement the abstract [PathProcessor](https://github.com/jhuapl-boss/ingest-client/blob/master/ingestclient/plugins/path.py) and either [TileProcessor](https://github.com/jhuapl-boss/ingest-client/blob/master/ingestclient/plugins/tile.py) or [ChunkProcessor](https://github.com/jhuapl-boss/ingest-client/blob/master/ingestclient/plugins/chunk.py) classes.  You will notice a `parameters` argument to both `PathProcessor.setup()`, `TileProcessor.setup()`, and `ChunkProcessor.setup()`.  This argument will be set by the ingest client to the dictionaries stored in the `params` item in the `path_processor`, `tile_processor`, `chunk_processor` sections of the configuration file.  Refer to the [Creating Custom Plugins](https://github.com/jhuapl-boss/ingest-client/wiki/Creating-Custom-Plugins) page for more details on how to create plugins for your data.

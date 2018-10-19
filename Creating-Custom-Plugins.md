@@ -21,7 +21,7 @@ Volumetric ingests use these processors:
 
 The Path Processor is responsible for processing tile indices and returning an absolute path to the file that contains the data to be uploaded for a given upload task.  This path is then provided to the Tile Processor.  If your data is organized in a way that does not directly need to point to a file, you can simply return an empty string.
 
-The abstract parent class [PathProcessor](https://github.com/jhuapl-boss/ingest-client/blob/master/ingest/plugins/path.py) contains two methods that must be implemented in any path processor plugin.  The `PathProcessor.setup()` method provides an opportunity to perform any one time configuration or setup of the plugin.  It is passed any custom parameters specified in the ingest job configuration file and is called once on the loading of the plugin, before any uploading tasks are processed. The `PathProcessor.process()` method is where tile indices are converted to a file path.
+The abstract parent class [PathProcessor](https://github.com/jhuapl-boss/ingest-client/blob/master/ingestclient/plugins/path.py) contains two methods that must be implemented in any path processor plugin.  The `PathProcessor.setup()` method provides an opportunity to perform any one time configuration or setup of the plugin.  It is passed any custom parameters specified in the ingest job configuration file and is called once on the loading of the plugin, before any uploading tasks are processed. The `PathProcessor.process()` method is where tile indices are converted to a file path.
 
 ## Tile Processor
 
@@ -29,7 +29,7 @@ The Tile Processor is responsible for processing tile indices and the file path 
 
 **Currently, the file handle must be to a single PNG or TIFF encoded image file that is of the `tile size` specified in the ingest configuration file.**
 
-The abstract parent class [TileProcessor](https://github.com/jhuapl-boss/ingest-client/blob/master/ingest/plugins/tile.py) contains two methods that must be implemented in any tile processor plugin.  The `TileProcessor.setup()` method provides an opportunity to perform any one time configuration or setup of the plugin.  It is passed any custom parameters specified in the ingest job configuration file and is called once on the loading of the plugin, before any uploading tasks are processed. 
+The abstract parent class [TileProcessor](https://github.com/jhuapl-boss/ingest-client/blob/master/ingestclient/plugins/tile.py) contains two methods that must be implemented in any tile processor plugin.  The `TileProcessor.setup()` method provides an opportunity to perform any one time configuration or setup of the plugin.  It is passed any custom parameters specified in the ingest job configuration file and is called once on the loading of the plugin, before any uploading tasks are processed. 
 
 The `TileProcessor.process()` method is where the file path and tile indices are converted to a file handle.  This is where customization in file format and storage can be handled, with some examples being:
 
@@ -41,7 +41,7 @@ The `TileProcessor.process()` method is where the file path and tile indices are
 
 The Chunk Processor supports volumetric ingests.  It accepts a file path and chunk indices and returns a Numpy array with the 3D chunk of the data specified by the chunk indices.
 
-The abstract parent class [ChunkProcessor](https://github.com/jhuapl-boss/ingest-client/blob/master/ingest/plugins/chunk.py) contains two methods that must be implemented by any chunk processor plugin.  The `ChunkProcessor.setup()` method provides an opportunity to perform any one time configuration or setup of the plugin.  It is passed any custom parameters specified in the ingest job configuration file and is called once on the loading of the plugin, before any uploading tasks are processed. 
+The abstract parent class [ChunkProcessor](https://github.com/jhuapl-boss/ingest-client/blob/master/ingestclient/plugins/chunk.py) contains two methods that must be implemented by any chunk processor plugin.  The `ChunkProcessor.setup()` method provides an opportunity to perform any one time configuration or setup of the plugin.  It is passed any custom parameters specified in the ingest job configuration file and is called once on the loading of the plugin, before any uploading tasks are processed. 
 
 The `ChunkProcessor.process()` method is where the file path and chunk indices are converted to a Numpy array.  This is where customization in file format and/or storage can be handled.
 
@@ -52,7 +52,7 @@ The `ChunkProcessor.process()` method is where the file path and chunk indices a
 Developing a custom plugin is simple: 
 
 - Write your own PathProcessor, TileProcessor and ChunkProcessor classes to handle your unique data organization and file format requirements
-	- Be sure to inherit from the abstract [PathProcessor](https://github.com/jhuapl-boss/ingest-client/blob/master/ingest/plugins/path.py), [TileProcessor](https://github.com/jhuapl-boss/ingest-client/blob/master/ingest/plugins/tile.py), and [ChunkProcessor](https://github.com/jhuapl-boss/ingest-client/blob/master/ingest/plugins/chunk.py) classes as appropriate for your ingest type
+	- Be sure to inherit from the abstract [PathProcessor](https://github.com/jhuapl-boss/ingest-client/blob/master/ingestclient/plugins/path.py), [TileProcessor](https://github.com/jhuapl-boss/ingest-client/blob/master/ingestclient/plugins/tile.py), and [ChunkProcessor](https://github.com/jhuapl-boss/ingest-client/blob/master/ingestclient/plugins/chunk.py) classes as appropriate for your ingest type
 	- You must implement both the `setup()` and `process()` methods in each, even if in your implementation they are not all needed  
 - Add your plugins to your ingest job configuration file
 	- Set `client``path_processor``class` to the absolute import statement for your custom PathProcessor class
