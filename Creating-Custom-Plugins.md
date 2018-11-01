@@ -55,9 +55,9 @@ Developing a custom plugin is simple:
 	- Be sure to inherit from the abstract [PathProcessor](https://github.com/jhuapl-boss/ingest-client/blob/master/ingestclient/plugins/path.py), [TileProcessor](https://github.com/jhuapl-boss/ingest-client/blob/master/ingestclient/plugins/tile.py), and [ChunkProcessor](https://github.com/jhuapl-boss/ingest-client/blob/master/ingestclient/plugins/chunk.py) classes as appropriate for your ingest type
 	- You must implement both the `setup()` and `process()` methods in each, even if in your implementation they are not all needed  
 - Add your plugins to your ingest job configuration file
-	- Set `client``path_processor``class` to the absolute import statement for your custom PathProcessor class
-	- Set `client``tile_processor``class` to the absolute import statement for your custom TileProcessor class for a tile based ingest
-	- Set `client``chunk_processor``class` to the absolute import statement for your custom ChunkProcessor class for a volumetric ingest
+	- Set `client.path_processor.class` to the absolute import statement for your custom PathProcessor class
+	- Set `client.tile_processor.class` to the absolute import statement for your custom TileProcessor class for a tile based ingest
+	- Set `client.chunk_processor.class` to the absolute import statement for your custom ChunkProcessor class for a volumetric ingest
 - Make sure your plugin classes are on your Python path
 	- The ingest client will automatically import and load your custom classes, but to do this they must be on the Python path
 	- On Linux or OSX systems:
