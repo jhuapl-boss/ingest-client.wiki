@@ -23,6 +23,7 @@ A typical directory should look something like this:
 * tile_3
 
 NOTE: Please try not to have any changing parts of the name that are not the z slice number change. Ingest client knows how to handle * cards if the data is in S3, but not in a local file system. This means that Data organized in this way:
+
 /MY_DATA
 * tile_time1_1
 * tile_time3_2 
