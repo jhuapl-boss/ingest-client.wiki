@@ -7,11 +7,11 @@ Organizing your data before using the ingest client will help you maximize its u
 ### Tile Based
 We recommend that you stitch up your data before proceeding. For example if you currently have your data in the following format:
 
-<IMAGE>
+<img src="https://github.com/lrodri29/ingest-client/blob/master/OD-FormatA.png" width="100"/>
 
 You should consider stitching it up to follow the format:
 
-<IMAGE>
+<img src="https://github.com/lrodri29/ingest-client/blob/master/OD-FormatB.png" width="100"/>
 
 We provide a tiling option in our ingest configuration process, that will automatically grab your data slice FORMAT B and break it into tiles similar to FORMAT A of a specified size before uploading. 
 
