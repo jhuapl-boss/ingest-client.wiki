@@ -3,8 +3,8 @@
 Organizing your data before using the ingest client will help you maximize its use. The ingest client currently supports two  types of ingests: tile based and volumetric. As such the way that the data is prepared before ingest will differ depending on which one will be  during the ingest process. Please make sure to read the [Creating Ingest Job Configuration Files
 ](https://github.com/jhuapl-boss/ingest-client/wiki/Creating-Ingest-Job-Configuration-Files) page to make sure you make the right decision on the type of ingest you would benefit most from. 
 
-# Organizing Data
-## Tile Based
+## Organizing Data
+### Tile Based
 We recommend that you stitch up your data before proceeding. For example if you currently have your data in the following format:
 
 <IMAGE>
@@ -30,5 +30,5 @@ NOTE: Please try not to have any changing parts of the name that are not the z s
 
 Will not be a valid data organization format, and the ingest client will have difficulty spatially tracking tiles. 
 
-## Volumetric
-##### COMING SOON!
+### Volumetric
+###### COMING SOON!
