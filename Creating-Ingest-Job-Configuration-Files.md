@@ -10,7 +10,7 @@ These ingests upload data in 2D images tiles.  For these ingests, either boss-v0
 
 ### Volumetric Ingests
 
-These ingests upload 3D "chunks" of data.  This ingest type requires boss-v0.2-schema.json for configuring the ingest job.  This type of ingest is more efficient than tile based ingests, but currently, only Seung Lab's CloudVolume format is supported.
+These ingests upload 3D "chunks" of data.  This ingest type requires boss-v0.2-schema.json for configuring the ingest job.  This type of ingest is more efficient than tile based ingests, but you may need to write your own file-type adapter. Currently, `CloudVolume` and `Zarr` formats are supported.
 
 ## Configuration File Schema
 
